@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Government Schemes</title>
+
+<link rel="stylesheet" href="{% static 'css/government.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<header>
+
+<h1>🇮🇳 Government Schemes for Farmers</h1>
+
+<p>Explore Central Government Agriculture Schemes</p>
+
+</header>
+    <div id="menu">
+
+        <ul>
+
+            <li><a href="{% url 'index' %}">Home</a></li>
+
+            <li><a href="{% url 'government_schemes' %}">
+            Government Farming Schemes
+            </a></li>
+
+        <!-- <li><a href="{% url 'Record' %}">
+            Voice Chat
+            </a></li> -->
+
+        </ul>
+
+    </div>
+
+<div class="container">
+
+<div class="card">
+
+<i class="fa-solid fa-money-bill-wave icon"></i>
+
+<h2>PM-KISAN</h2>
+
+<p>
+
+Income support of ₹6000 every year for eligible farmer families.
+
+</p>
+
+<div class="buttons">
+
+<a href="#">Learn More</a>
+
+<a href="https://pmkisan.gov.in/" target="_blank">Apply Now</a>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-seedling icon"></i>
+
+<h2>PM Fasal Bima</h2>
+
+<p>
+
+Crop insurance against natural calamities and crop losses.
+
+</p>
+
+<div class="buttons">
+
+<a href="#">Learn More</a>
+
+<a href="https://pmfby.gov.in/" target="_blank">Apply Now</a>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-flask icon"></i>
+
+<h2>Soil Health Card</h2>
+
+<p>
+
+Know soil nutrients and fertilizer recommendations.
+
+</p>
+
+<div class="buttons">
+
+<a href="#">Learn More</a>
+
+<a href="https://soilhealth.dac.gov.in/" target="_blank">Apply Now</a>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-credit-card icon"></i>
+
+<h2>Kisan Credit Card</h2>
+
+<p>
+
+Low interest loans for agriculture and allied activities.
+
+</p>
+
+<div class="buttons">
+
+<a href="#">Learn More</a>
+
+<a href="https://www.myscheme.gov.in/schemes/kcc" target="_blank">
+
+Apply Now
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-store icon"></i>
+
+<h2>e-NAM</h2>
+
+<p>
+
+Sell agricultural produce online for better prices.
+
+</p>
+
+<div class="buttons">
+
+<a href="#">Learn More</a>
+
+<a href="https://www.enam.gov.in/" target="_blank">
+
+Apply Now
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

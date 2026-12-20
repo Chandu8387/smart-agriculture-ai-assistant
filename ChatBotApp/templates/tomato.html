@@ -1,0 +1,258 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tomato Farming Guide</title>
+
+<link rel="stylesheet" href="{% static 'css/profit.css' %}">
+
+<style>
+
+.details-container{
+
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+
+}
+
+.details-card{
+
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+.details-header{
+
+    display:flex;
+    flex-wrap:wrap;
+
+}
+
+.details-header img{
+
+    width:45%;
+    min-width:300px;
+    height:350px;
+    object-fit:cover;
+
+}
+
+.crop-info{
+
+    flex:1;
+    padding:35px;
+
+}
+
+.crop-info h1{
+
+    color:#2E7D32;
+    margin-bottom:20px;
+
+}
+
+.crop-info p{
+
+    font-size:18px;
+    line-height:32px;
+    color:#555;
+
+}
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+    padding:30px;
+
+}
+
+.info-box{
+
+    background:#F8F9FA;
+
+    border-left:5px solid #2E7D32;
+
+    border-radius:12px;
+
+    padding:20px;
+
+}
+
+.info-box h3{
+
+    color:#2E7D32;
+    margin-bottom:10px;
+
+}
+
+.info-box p{
+
+    color:#555;
+    line-height:28px;
+
+}
+
+.back-btn{
+
+    display:inline-block;
+
+    margin:30px;
+
+    padding:12px 28px;
+
+    background:#0A0432;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+}
+
+.back-btn:hover{
+
+    background:#2E7D32;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🌱 Smart Agriculture Assistant
+</div>
+
+<nav>
+
+<a href="{% url 'index' %}">Home</a>
+
+<a href="{% url 'profit_guide' %}">Profit Guide</a>
+
+</nav>
+
+</header>
+
+<div class="details-container">
+
+<div class="details-card">
+
+<div class="details-header">
+
+<img src="{% static 'images/tomato.jpg' %}">
+
+<div class="crop-info">
+
+<h1>🍅 Tomato Farming Guide</h1>
+
+<p>
+
+Tomato is one of the most profitable vegetable crops in India. It grows well in fertile soil with proper irrigation. Farmers can earn a high income by using quality seeds, balanced fertilizers, and effective pest management techniques.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="info-grid">
+
+<div class="info-box">
+
+<h3>💰 Investment</h3>
+
+<p>₹25,000 per acre</p>
+
+</div>
+
+<div class="info-box">
+
+<h3>📈 Expected Profit</h3>
+
+<p>₹90,000 - ₹1,20,000 per acre</p>
+
+</div>
+
+<div class="info-box">
+
+<h3>🌱 Suitable Soil</h3>
+
+<p>Well-drained loamy soil with pH 6.0 to 7.0</p>
+
+</div>
+
+<div class="info-box">
+
+<h3>🌦 Best Season</h3>
+
+<p>Winter and early summer</p>
+
+</div>
+
+<div class="info-box">
+
+<h3>💧 Irrigation</h3>
+
+<p>Use drip irrigation for better water management.</p>
+
+</div>
+
+<div class="info-box">
+
+<h3>🧪 Fertilizer</h3>
+
+<p>Apply organic compost and NPK fertilizer based on soil testing.</p>
+
+</div>
+
+<div class="info-box">
+
+<h3>🕒 Harvest Time</h3>
+
+<p>90 to 120 days after sowing.</p>
+
+</div>
+
+<div class="info-box">
+
+<h3>📦 Marketing Tips</h3>
+
+<p>Sell tomatoes in local markets or wholesale markets when prices are high.</p>
+
+</div>
+
+</div>
+
+<a href="{% url 'profit_guide' %}" class="back-btn">
+
+⬅ Back to Profit Guide
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

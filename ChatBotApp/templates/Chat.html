@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Agriculture Assistant</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("{% static 'images/bg3.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    min-height:100vh;
+    color:white;
+}
+
+/* Header */
+
+#header{
+    width:100%;
+    padding:25px 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    box-shadow:0 2px 15px rgba(0,0,0,0.5);
+}
+
+#logo{
+    text-align:center;
+}
+
+#logo h1{
+    font-size:42px;
+    color:#ffb347;
+    letter-spacing:2px;
+    margin-bottom:10px;
+    text-shadow:2px 2px 8px black;
+}
+
+#logo p{
+    color:#f5f5f5;
+    font-size:18px;
+    font-style:italic;
+}
+
+/* Navigation */
+
+#menu{
+    width:100%;
+    background:#0a0432;
+    padding:15px 0;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+#menu ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+}
+
+#menu ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+    padding:10px 18px;
+    border-radius:8px;
+}
+
+#menu ul li a:hover{
+    background:#52b788;
+    color:#000;
+}
+
+/* Main Container */
+
+#page{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+}
+
+.post{
+    background:rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+}
+
+/* Title */
+
+.title h2{
+    text-align:center;
+    font-size:36px;
+    color:#ffd166;
+    margin-bottom:25px;
+}
+
+/* Result Text */
+
+.result-text{
+    text-align:center;
+    font-size:20px;
+    color:#ffffff;
+    margin-bottom:20px;
+    line-height:1.7;
+}
+
+/* Chat Box */
+
+#result{
+    margin-top:20px;
+}
+
+textarea{
+    width:100%;
+    height:350px;
+    padding:20px;
+    border:none;
+    border-radius:15px;
+    resize:none;
+    background:#f8f9fa;
+    color:#222;
+    font-size:16px;
+    outline:none;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Input Area */
+
+.chat-input{
+    display:flex;
+    margin-top:20px;
+    gap:15px;
+}
+
+.chat-input input{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+    background:#ffffff;
+}
+
+.chat-input button{
+    padding:15px 28px;
+    border:none;
+    border-radius:12px;
+    background:#2d6a4f;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.chat-input button:hover{
+    background:#52b788;
+    transform:scale(1.05);
+}
+
+/* Footer Style */
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#ddd;
+    font-size:14px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    #menu ul{
+        flex-direction:column;
+        align-items:center;
+        gap:15px;
+    }
+
+    .chat-input{
+        flex-direction:column;
+    }
+
+    .chat-input button{
+        width:100%;
+    }
+
+    #logo h1{
+        font-size:30px;
+    }
+
+    .title h2{
+        font-size:28px;
+    }
+}
+
+</style>
+
+<script>
+
+function displayFullName() {
+
+    var request = new XMLHttpRequest();
+
+    var input = document.getElementById("t2").value;
+
+    if(input.trim() == ""){
+        alert("Please enter your query");
+        return;
+    }
+
+    var data = "";
+
+    data = data + document.getElementById("t1").value + "\n";
+
+    data = data + "You: " + input + "\n";
+
+    request.open("GET",
+    "http://127.0.0.1:8000/ChatData?mytext=" + input);
+
+    request.onreadystatechange = function() {
+
+        if(this.readyState === 4 && this.status === 200) {
+
+            data = data + "Chatbot: " + this.responseText + "\n";
+
+            document.getElementById("t1").innerHTML = data;
+
+            document.getElementById("t2").value = "";
+
+        }
+    };
+
+    request.send();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div id="header">
+
+    <div id="logo">
+
+        <h1>🌱 Smart Agriculture Assistant</h1>
+
+        <p>Smart Farming Assistant for Crop Disease Detection & Guidance</p>
+
+    </div>
+
+</div>
+
+<div id="menu">
+
+    <ul>
+
+        <li><a href="{% url 'index' %}">Home</a></li>
+
+        <li><a href="{% url 'Upload' %}">
+        Upload Crop Image
+        </a></li>
+
+       <!-- <li><a href="{% url 'Record' %}">
+        Voice Chat
+        </a></li> -->
+
+    </ul>
+
+</div>
+
+<div id="page">
+
+    <div class="post">
+
+        <div class="title">
+
+            <h2>💬 Disease prediction & Guidence</h2>
+
+        </div>
+
+        <div class="entry">
+            <div style="text-align:center;">
+
+                <img src="{{ image_path }}"
+                    width="300"
+                    style="
+                    border-radius:15px;
+                    margin-bottom:20px;
+                    box-shadow:0px 4px 15px black;">
+
+            </div>
+
+            <div class="result-text">
+
+               <div class="result-text">
+
+                    <h2>Disease Detected</h2>
+
+                    <h3>{{ disease }}</h3>
+
+                    <br>
+
+                    <p>
+                    <b>Confidence:</b>
+                    {{ confidence }}%
+                    </p>
+
+                    <br>
+
+                    <p>
+                    <b>Cause:</b><br>
+                    {{ cause }}
+                    </p>
+
+                    <br>
+
+                    <p>
+                    <b>Symptoms:</b><br>
+                    {{ symptoms }}
+                    </p>
+
+                    <br>
+
+                    <p>
+                    <b>Treatment:</b><br>
+                    {{ solution }}
+                    </p>
+
+                    <br>
+
+                    <p>
+                    <b>Prevention:</b><br>
+                    {{ prevention }}
+                    </p>
+
+                    </div>
+
+            </div>
+<!--
+            <div id="result">
+
+                <textarea
+                name="t1"
+                id="t1"
+                placeholder="Your conversation will appear here..."
+                ></textarea>
+
+            </div>
+
+            <div class="chat-input">
+
+                <input
+                type="text"
+                name="t2"
+                id="t2"
+                placeholder="Type your farming question here..."
+                />
+
+                <button
+                type="button"
+                onclick="displayFullName()">
+                Send Query
+                </button>
+
+            </div>
+-->
+            <div class="footer">
+
+                🌾 AI Powered Agriculture Support System
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

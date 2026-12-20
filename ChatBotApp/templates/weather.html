@@ -1,0 +1,273 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Live Weather Tracker</title>
+
+<link rel="stylesheet" href="{% static 'css/weather.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+<div class="logo">
+
+🌾 Smart Agriculture Assistant
+
+</div>
+
+<ul>
+
+<li><a href="{% url 'index' %}">Home</a></li>
+
+<li><a href="{% url 'weather' %}" class="active">
+
+<i class="fa-solid fa-cloud-sun"></i>
+
+Live Weather
+
+</a></li>
+
+</ul>
+
+</nav>
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+<h1>
+
+🌦 Live Weather Report
+
+</h1>
+
+<p>
+
+Track real-time weather conditions and receive smart farming recommendations.
+
+</p>
+
+</div>
+
+<!-- ================= SEARCH ================= -->
+
+<div class="search-box">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+
+type="text"
+
+name="city"
+
+placeholder="Enter City Name"
+
+required
+
+>
+
+<button type="submit">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+<!-- ================= ERROR ================= -->
+
+{% if error %}
+
+<div class="error">
+
+{{ error }}
+
+</div>
+
+{% endif %}
+
+<!-- ================= WEATHER ================= -->
+
+{% if weather %}
+
+<div class="weather-container">
+
+<div class="top-card">
+
+<img src="https:{{ weather.icon }}">
+
+<h1>
+
+{{ weather.temperature }}°C
+
+</h1>
+
+<h2>
+
+{{ weather.city }}, {{ weather.country }}
+
+</h2>
+
+<p>
+
+{{ weather.condition }}
+
+</p>
+
+<p>
+
+🕒 {{ weather.time }}
+
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-temperature-high"></i>
+
+<h2>{{ weather.temperature }}°C</h2>
+
+<p>Temperature</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-droplet"></i>
+
+<h2>{{ weather.humidity }}%</h2>
+
+<p>Humidity</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-wind"></i>
+
+<h2>{{ weather.wind }} km/h</h2>
+
+<p>Wind Speed</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-eye"></i>
+
+<h2>{{ weather.visibility }} km</h2>
+
+<p>Visibility</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-sun"></i>
+
+<h2>{{ weather.uv }}</h2>
+
+<p>UV Index</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-gauge-high"></i>
+
+<h2>{{ weather.pressure }}</h2>
+
+<p>Pressure</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-cloud"></i>
+
+<h2>{{ weather.cloud }}%</h2>
+
+<p>Cloud Cover</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-face-smile"></i>
+
+<h2>{{ weather.feelslike }}°C</h2>
+
+<p>Feels Like</p>
+
+</div>
+
+</div>
+
+<!-- ================= FARMER ADVICE ================= -->
+
+<div class="advisory">
+
+<h2>
+
+🌱 Smart Farmer Advisory
+
+</h2>
+
+<ul>
+
+{% for advice in recommendation %}
+
+<li>
+
+{{ advice }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+{% endif %}
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+© 2026 Smart Agriculture Assistant |
+
+Developed using Django & Weather API
+
+</footer>
+<script src="{% static 'js/weather.js' %}"></script>
+
+</body>
+
+</html>

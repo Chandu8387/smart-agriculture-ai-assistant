@@ -1,0 +1,493 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===========================
+   BODY
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(rgba(0,70,30,.65),rgba(0,70,30,.65)),
+    url("../images/farm-bg.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-attachment:fixed;
+
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+nav{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 60px;
+
+    background:#1b5e20;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+}
+
+.logo{
+
+    color:white;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+}
+
+nav ul li{
+
+    margin-left:25px;
+
+}
+
+nav ul li a{
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:17px;
+
+    transition:.3s;
+
+}
+
+nav ul li a:hover{
+
+    color:#FFD54F;
+
+}
+
+.active{
+
+    color:#FFD54F;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.header{
+
+    text-align:center;
+
+    margin:40px;
+
+    color:white;
+
+}
+
+.header h1{
+
+    font-size:42px;
+
+}
+
+.header p{
+
+    margin-top:10px;
+
+    font-size:18px;
+
+}
+
+/* ===========================
+   SEARCH BOX
+=========================== */
+
+.search-box{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin:30px;
+
+}
+
+.search-box form{
+
+    display:flex;
+
+    width:700px;
+
+}
+
+.search-box input{
+
+    flex:1;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:40px 0 0 40px;
+
+    font-size:18px;
+
+    outline:none;
+
+}
+
+.search-box button{
+
+    width:170px;
+
+    border:none;
+
+    background:#43a047;
+
+    color:white;
+
+    font-size:18px;
+
+    border-radius:0 40px 40px 0;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.search-box button:hover{
+
+    background:#2e7d32;
+
+}
+
+/* ===========================
+   WEATHER CONTAINER
+=========================== */
+
+.weather-container{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:30px auto;
+
+}
+
+/* ===========================
+   TOP CARD
+=========================== */
+
+.top-card{
+
+    text-align:center;
+
+    color:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 8px 30px rgba(0,0,0,.3);
+
+}
+
+.top-card img{
+
+    width:120px;
+
+    animation:float 3s infinite;
+
+}
+
+.top-card h1{
+
+    font-size:60px;
+
+}
+
+.top-card h2{
+
+    margin-top:10px;
+
+}
+
+.top-card p{
+
+    margin-top:8px;
+
+}
+
+/* ===========================
+   WEATHER CARDS
+=========================== */
+
+.cards{
+
+    margin-top:35px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.card i{
+
+    font-size:40px;
+
+    color:#2e7d32;
+
+}
+
+.card h2{
+
+    margin-top:15px;
+
+    font-size:32px;
+
+}
+
+.card p{
+
+    margin-top:10px;
+
+    color:gray;
+
+}
+
+/* ===========================
+   ADVISORY
+=========================== */
+
+.advisory{
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+.advisory h2{
+
+    color:#2e7d32;
+
+    margin-bottom:20px;
+
+}
+
+.advisory ul{
+
+    list-style:none;
+
+}
+
+.advisory ul li{
+
+    margin:15px 0;
+
+    font-size:18px;
+
+    color:#444;
+
+}
+
+/* ===========================
+   ERROR
+=========================== */
+
+.error{
+
+    width:600px;
+
+    margin:auto;
+
+    background:#ffebee;
+
+    color:red;
+
+    padding:15px;
+
+    text-align:center;
+
+    border-radius:10px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    margin-top:60px;
+
+    background:#1b5e20;
+
+    color:white;
+
+    text-align:center;
+
+    padding:20px;
+
+}
+
+/* ===========================
+   FLOAT ANIMATION
+=========================== */
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+   MOBILE RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+nav{
+
+flex-direction:column;
+
+padding:20px;
+
+}
+
+nav ul{
+
+margin-top:20px;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.search-box form{
+
+width:95%;
+
+}
+
+.search-box input{
+
+font-size:16px;
+
+}
+
+.search-box button{
+
+width:120px;
+
+font-size:16px;
+
+}
+
+.header h1{
+
+font-size:30px;
+
+}
+
+.top-card h1{
+
+font-size:45px;
+
+}
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+}

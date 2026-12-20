@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+.vscode/
+.idea/
+# Large files
+ChatBotApp/static/ffmpeg.exe
+# Security
+.env
+test_groq.py

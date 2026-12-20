@@ -1,0 +1,457 @@
+
+<!--
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+<title>Smart Agriculture Assistant</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    url("{% static 'images/bg4.jpg' %}");
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+    color:white;
+}
+
+/* Header */
+
+header{
+    width:100%;
+    background:rgba(0,0,0,0.75);
+    padding:25px 0;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+    backdrop-filter:blur(5px);
+}
+
+header h1{
+    font-size:42px;
+    color:#ffb347;
+    text-shadow:2px 2px 10px black;
+    letter-spacing:2px;
+}
+
+/* Main Container */
+
+main{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+    background:rgba(255,255,255,0.12);
+    padding:35px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Subtitle */
+
+.subtitle{
+    text-align:center;
+    font-size:20px;
+    margin-bottom:30px;
+    color:#f1f1f1;
+}
+
+/* Buttons */
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+#mic{
+    background:#2d6a4f;
+    color:white;
+}
+
+#mic:hover{
+    background:#52b788;
+    transform:scale(1.05);
+}
+
+#record{
+    background:#c1121f;
+    color:white;
+}
+
+#record:hover{
+    background:#e63946;
+    transform:scale(1.05);
+}
+
+/* Audio List */
+
+#recordings{
+    list-style:none;
+    margin-top:25px;
+}
+
+#recordings li{
+    background:rgba(255,255,255,0.08);
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+audio{
+    width:70%;
+}
+
+#recordings a{
+    text-decoration:none;
+    color:white;
+    background:#1d3557;
+    padding:10px 18px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+#recordings a:hover{
+    background:#457b9d;
+}
+
+/* Chat Output */
+
+.chat-box{
+    margin-top:35px;
+}
+
+.chat-box h2{
+    text-align:center;
+    color:#ffd166;
+    margin-bottom:20px;
+    font-size:30px;
+}
+
+textarea{
+    width:100%;
+    height:320px;
+    border:none;
+    border-radius:15px;
+    padding:20px;
+    resize:none;
+    background:#f8f9fa;
+    color:#222;
+    font-size:16px;
+    outline:none;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    margin-top:30px;
+    color:#ddd;
+    padding-bottom:20px;
+}
+
+/* Error */
+
+.error{
+    background:#ff4d4d;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    font-size:18px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .controls{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    button{
+        width:100%;
+    }
+
+    audio{
+        width:100%;
+    }
+
+    #recordings li{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    header h1{
+        font-size:30px;
+    }
+
+    .chat-box h2{
+        font-size:24px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>🎤 Agriculture Voice Chatbot {{ res }}</h1>
+
+</header>
+
+<main>
+
+    <div class="subtitle">
+
+        Speak with the AI Agriculture Assistant using your microphone
+
+    </div>
+
+    <div class="controls">
+
+        <button type="button" id="mic">
+            🎙 Get Microphone
+        </button>
+
+        <button type="button" id="record" hidden>
+            ⏺ Record
+        </button>
+
+    </div>
+
+    <ul id="recordings"></ul>
+
+    <div class="chat-box">
+
+        <h2>💬 Voice Conversation</h2>
+
+        <textarea
+        name="t1"
+        id="t1"
+        placeholder="Your voice conversation will appear here..."
+        ></textarea>
+
+    </div>
+
+</main>
+
+<footer>
+
+    🌾 Smart Agriculture Assistant using AI & Voice Recognition
+
+</footer>
+
+<script>
+
+window.addEventListener('DOMContentLoaded', () => {
+
+    const getMic = document.getElementById('mic');
+
+    const recordButton = document.getElementById('record');
+
+    const list = document.getElementById('recordings');
+
+    if ('MediaRecorder' in window) {
+
+        getMic.addEventListener('click', async () => {
+
+            getMic.setAttribute('hidden', 'hidden');
+
+            try {
+
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    audio: true,
+                    video: false
+                });
+
+                const mimeType = 'audio/wav';
+
+                let chunks = [];
+
+                const recorder = new MediaRecorder(stream, {
+                    type: 'audio/wav'
+                });
+
+                recorder.addEventListener('dataavailable', event => {
+
+                    if (typeof event.data === 'undefined') return;
+
+                    if (event.data.size === 0) return;
+
+                    chunks.push(event.data);
+
+                });
+
+                recorder.addEventListener('stop', () => {
+
+                    const recording = new Blob(chunks, {
+                        type: mimeType
+                    });
+
+                    renderRecording(recording, list);
+
+                    chunks = [];
+
+                });
+
+                recordButton.removeAttribute('hidden');
+
+                recordButton.addEventListener('click', () => {
+
+                    if (recorder.state === 'inactive') {
+
+                        recorder.start();
+
+                        recordButton.innerText = '⏹ Stop Recording';
+
+                    } else {
+
+                        recorder.stop();
+
+                        recordButton.innerText = '⏺ Record';
+
+                    }
+                });
+
+            } catch {
+
+                renderError(
+                'Microphone access denied. Please allow microphone permission.'
+                );
+
+            }
+        });
+
+    } else {
+
+        renderError(
+        "Sorry, your browser doesn't support voice recording."
+        );
+    }
+});
+
+function renderError(message) {
+
+    const main = document.querySelector('main');
+
+    main.innerHTML =
+    `<div class="error"><p>${message}</p></div>`;
+}
+
+function renderRecording(blob, list) {
+
+    const blobUrl = URL.createObjectURL(blob);
+
+    const li = document.createElement('li');
+
+    const audio = document.createElement('audio');
+
+    const anchor = document.createElement('a');
+
+    anchor.setAttribute('href', blobUrl);
+
+    const now = new Date();
+
+    anchor.setAttribute(
+        'download',
+        `recording-${now.getFullYear()}-${(now.getMonth() + 1)
+        .toString()
+        .padStart(2, '0')}-${now
+        .getDay()
+        .toString()
+        .padStart(2, '0')}--${now
+        .getHours()
+        .toString()
+        .padStart(2, '0')}-${now
+        .getMinutes()
+        .toString()
+        .padStart(2, '0')}-${now
+        .getSeconds()
+        .toString()
+        .padStart(2, '0')}.webm`
+    );
+
+    anchor.innerText = '⬇ Download';
+
+    audio.setAttribute('src', blobUrl);
+
+    audio.setAttribute('controls', 'controls');
+
+    li.appendChild(audio);
+
+    li.appendChild(anchor);
+
+    list.appendChild(li);
+
+    console.log(blob);
+
+    var mydata = "";
+
+    mydata = document.getElementById("t1").value + "\n";
+
+    var xhttp = new XMLHttpRequest();
+
+    xhttp.open("POST", "http://127.0.0.1:8000/record", true);
+
+    var data = new FormData();
+
+    data.append('data', blob, 'audio_blob');
+
+    xhttp.send(data);
+
+    xhttp.onreadystatechange = function() {
+
+        if (this.readyState == 4 && this.status == 200) {
+
+            console.log(this.responseText);
+
+            mydata = mydata + this.responseText;
+
+            document.getElementById("t1").innerHTML = mydata;
+        }
+    };
+}
+
+</script>
+
+</body>
+</html>
+
+-->
