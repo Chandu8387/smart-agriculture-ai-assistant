@@ -44,7 +44,7 @@ Clone the repository:
 
 Navigate to the project folder:
 
-    cd Agriculture-Helper-Chatbot
+    cd smart agriculture ai assistant
 
 Install dependencies:
 
